@@ -7,10 +7,11 @@ import java.util.stream.Collectors;
 
 import com.umbrella_api.modules.course.model.Modules;
 
-public record ModulesResponseDto(Long id, String name, boolean required, LocalDate creation_date, Duration time_limit) {
+public record ModulesResponseDto(Long id, String name, String description, boolean required, LocalDate creation_date,
+        Duration time_limit) {
     public static ModulesResponseDto fromEntity(Modules module) {
-        return new ModulesResponseDto(module.getId(), module.getName(), module.isRequired(), module.getCreation_date(),
-                module.getTime_limit());
+        return new ModulesResponseDto(module.getId(), module.getName(), module.getDescription(), module.isRequired(),
+                module.getCreation_date(), module.getTime_limit());
     }
 
     public static List<ModulesResponseDto> fromEntityList(List<Modules> modules) {

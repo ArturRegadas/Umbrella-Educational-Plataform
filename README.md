@@ -1,4 +1,4 @@
-﻿# Umbrella — Plataforma Educacional Acessível
+﻿# Umbrella: Plataforma Educacional Acessível
 
 > **Educação para todos, sem barreiras.**
 
@@ -32,8 +32,8 @@ Muitos sistemas educacionais ainda deixam de lado estudantes com diferentes nece
 
 A plataforma tem dois lados:
 
-- **Área do aluno** — descobre e se matricula em cursos, acompanha módulos e atividades, assiste a aulas gravadas (com apoio em Libras), conversa por mensagens e usa o tutor de IA.
-- **Área do professor** — cria e gerencia cursos (com capa/foto), módulos, materiais, atividades e questões; acompanha alunos matriculados; corrige entregas **questão por questão**; e publica aulas gravadas.
+- **Área do aluno**, descobre e se matricula em cursos, acompanha módulos e atividades, assiste a aulas gravadas (com apoio em Libras), conversa por mensagens e usa o tutor de IA.
+- **Área do professor**, cria e gerencia cursos (com capa/foto), módulos, materiais, atividades e questões; acompanha alunos matriculados; corrige entregas **questão por questão**; e publica aulas gravadas.
 
 ---
 
@@ -45,7 +45,7 @@ A plataforma tem dois lados:
 - Cursos com **capa/imagem** (upload via Cloudinary)
 - Módulos, materiais de apoio (documentos, slides, imagens, planilhas, vídeos)
 - Atividades do tipo **quiz** (múltipla escolha) e **entrega/discursiva**
-- **Aulas gravadas** — o professor envia videoaulas (inclusive em Libras) vinculadas a um módulo
+- **Aulas gravadas**, o professor envia videoaulas (inclusive em Libras) vinculadas a um módulo
 - Agenda de estudos com lembretes e eventos
 
 ### Área do professor
@@ -151,14 +151,14 @@ O backend é organizado por **módulos de domínio** em `com.umbrella_api.module
 | **user**         | `/api/public/users`         | Perfil e dados do usuário.                                                                                                       |
 | **course**       | `/api/public/courses`       | Cursos, módulos, matrículas, categorias (subjects) e listagem de alunos matriculados.                                            |
 | **activity**     | `/api/public/courses/...`   | Atividades, questões, alternativas (múltipla escolha) e redações (discursivas).                                                  |
-| **submissions**  | `/api/public/courses/...`   | Entregas dos alunos e respostas por questão — base da **correção questão por questão**.                                          |
+| **submissions**  | `/api/public/courses/...`   | Entregas dos alunos e respostas por questão: base da **correção questão por questão**.                                          |
 | **ai** (tutor)   | `/api/public/tutor`         | Tutor de IA com **Google Gemini**, criação de chats e histórico de conversas.                                                    |
 | **schedule**     | `/api/schedule`             | Agenda: eventos, aulas, lembretes e vínculos usuário↔evento.                                                                     |
 | **storage**      | `/api/logged/storage`       | Upload e consulta de arquivos (imagens, vídeos, documentos) via Cloudinary.                                                      |
 | **message**      | `/api/logged/messages`      | **Histórico** de mensagens persistidas (pessoais e por curso); o envio em tempo real é pelo WebSocket.                           |
 | **notification** | `/api/logged/notifications` | Notificações in-app (listar, contagem de não lidas, marcar lida/todas) e registro de **Expo push token** para notificações push. |
-| **FileDb**       | —                           | Integração de baixo nível com o **Cloudinary** (upload/exclusão de recursos). Sem endpoints REST próprios.                       |
-| **utils**        | —                           | Utilitários internos, incluindo um `WebClient` para chamadas HTTP externas (ex.: Gemini). Sem endpoints REST.                    |
+| **FileDb**       |  | Integração de baixo nível com o **Cloudinary** (upload/exclusão de recursos). Sem endpoints REST próprios.                       |
+| **utils**        |  | Utilitários internos, incluindo um `WebClient` para chamadas HTTP externas (ex.: Gemini). Sem endpoints REST.                    |
 
 ### Pacote `common` (infraestrutura transversal)
 
@@ -181,7 +181,7 @@ O backend é organizado por **módulos de domínio** em `com.umbrella_api.module
 
 App **Expo / React Native** em **TypeScript**, com roteamento por arquivos (**Expo Router**) e alvos Android, iOS e Web. A organização por pastas:
 
-### Rotas (`app/`) — Expo Router
+### Rotas (`app/`): Expo Router
 
 | Caminho                            | Descrição                                                                                                 |
 | :--------------------------------- | :-------------------------------------------------------------------------------------------------------- |
@@ -207,18 +207,18 @@ App **Expo / React Native** em **TypeScript**, com roteamento por arquivos (**Ex
 
 ### Hooks (`hooks/`)
 
-- `hooks/api/` — acesso à API REST por domínio: `auth`, `user`, `courses`, `professor`, `activities`, `aiTutor`, `schedule`, `storage`, `messages`, `notifications`, além de `core` (instância axios `useUmbrellaApi`).
-- `hooks/messages/` — contexto do chat (estado das conversas sobre o socket STOMP).
-- `hooks/notifications/` — notificações e registro de push token.
-- `hooks/preferences/` — preferências de acessibilidade (contraste, fontes, TTS, daltonismo).
-- `use-vlibras.ts`, `use-focus-data.ts`, `use-submit.ts` — VLibras, carregamento com refetch ao focar a tela, e submissão de formulários.
+- `hooks/api/`, acesso à API REST por domínio: `auth`, `user`, `courses`, `professor`, `activities`, `aiTutor`, `schedule`, `storage`, `messages`, `notifications`, além de `core` (instância axios `useUmbrellaApi`).
+- `hooks/messages/`, contexto do chat (estado das conversas sobre o socket STOMP).
+- `hooks/notifications/`, notificações e registro de push token.
+- `hooks/preferences/`, preferências de acessibilidade (contraste, fontes, TTS, daltonismo).
+- `use-vlibras.ts`, `use-focus-data.ts`, `use-submit.ts`, VLibras, carregamento com refetch ao focar a tela, e submissão de formulários.
 
 ### Serviços, tipos e utilitários
 
-- `services/umbrellaApi.ts` — instância **axios** com a `baseURL` vinda do `.env`.
-- `services/chat-socket.ts` + `utils/stomp.ts` — cliente **STOMP/WebSocket próprio** (sem libs externas) para o chat em tempo real, com reconexão automática.
-- `constants/` — tema, rotas, opções de professor, preferências, config do VLibras.
-- `types/`, `utils/` — tipos de domínio e utilitários (arquivos, datas, validações, JWT, etc.).
+- `services/umbrellaApi.ts`, instância **axios** com a `baseURL` vinda do `.env`.
+- `services/chat-socket.ts` + `utils/stomp.ts`, cliente **STOMP/WebSocket próprio** (sem libs externas) para o chat em tempo real, com reconexão automática.
+- `constants/`, tema, rotas, opções de professor, preferências, config do VLibras.
+- `types/`, `utils/`, tipos de domínio e utilitários (arquivos, datas, validações, JWT, etc.).
 
 > A URL da API é lida de `EXPO_PUBLIC_UMBRELLA_PUBLIC_API_URL` (ver [Configuração de ambiente](#-configuração-de-ambiente)).
 
@@ -258,15 +258,15 @@ Serviço **Python / FastAPI**, interno à rede do Docker, acionado pelo backend 
 
 **As duas legendas geradas:**
 
-- **Normal** — o Gemini revisa o SRT do Whisper (corrige ortografia/erros de transcrição) mantendo numeração e códigos de tempo.
-- **Libras** — o Gemini reescreve o texto na **estrutura da Libras** (ordem direta, frases curtas, sem conectivos desnecessários), cobrindo o vídeo inteiro e podendo reagrupar blocos para dar tempo de sinalização. É essa legenda simplificada que o avatar sinaliza.
+- **Normal**, o Gemini revisa o SRT do Whisper (corrige ortografia/erros de transcrição) mantendo numeração e códigos de tempo.
+- **Libras**, o Gemini reescreve o texto na **estrutura da Libras** (ordem direta, frases curtas, sem conectivos desnecessários), cobrindo o vídeo inteiro e podendo reagrupar blocos para dar tempo de sinalização. É essa legenda simplificada que o avatar sinaliza.
 
 ### Reprodução no app (`umbrellaApp`)
 
 - O vídeo toca dentro de uma **WebView** (`react-native-webview`).
 - O avatar do VLibras vem de um bundle **servido estaticamente pelo backend** em `src/main/resources/static/vlibras/`. O front monta a URL em `services/umbrellaApi.ts` (`AVATAR_BUNDLE_URI` = `<origem-do-servidor>/vlibras/index.html`).
 - Enquanto o vídeo roda, a legenda **Libras** (SRT simplificado) alimenta o avatar, que sinaliza o texto de cada bloco no tempo correspondente.
-- O VLibras sinaliza o **texto** da legenda — não interpreta o áudio diretamente.
+- O VLibras sinaliza o **texto** da legenda, não interpreta o áudio diretamente.
 - Apoio no front: `components/recorded/vlibras-panel.tsx`, `hooks/use-vlibras.ts`, `constants/vlibras.ts`.
 
 > **Chave do Gemini:** o worker usa a chave do corpo da requisição **ou** da variável `GEMINI_API_KEY`. É um serviço interno (sem autenticação própria), acionado apenas pelo backend dentro da rede do Docker.
@@ -277,7 +277,7 @@ Serviço **Python / FastAPI**, interno à rede do Docker, acionado pelo backend 
 
 ## Como rodar
 
-### Opção A — Docker (API + Postgres)
+### Opção A: Docker (API + Postgres)
 
 ```bash
 cd backend/umbrella_api
@@ -286,7 +286,7 @@ docker compose up --build
 
 Sobe a API na porta **8080**.
 
-### Opção B — Localmente com H2 (sem banco externo)
+### Opção B: Localmente com H2 (sem banco externo)
 
 Ideal para desenvolvimento e demonstrações: o banco **H2 em memória** sobe junto com a aplicação (os dados são reiniciados a cada boot).
 
@@ -313,7 +313,7 @@ Configure `frontend/umbrellaApp/.env` apontando a API (veja abaixo).
 
 ## Configuração de ambiente
 
-### Backend — `backend/umbrella_api/.env`
+### Backend: `backend/umbrella_api/.env`
 
 | Variável                                                   | Descrição                                                                             |
 | :--------------------------------------------------------- | :------------------------------------------------------------------------------------ |
@@ -327,7 +327,7 @@ O perfil ativo é definido em `src/main/resources/application.yaml` (`spring.pro
 
 > **Segurança:** não versione credenciais reais. Mantenha chaves em variáveis de ambiente e troque qualquer chave que tenha sido exposta.
 
-### Frontend — `frontend/umbrellaApp/.env`
+### Frontend: `frontend/umbrellaApp/.env`
 
 ```env
 EXPO_PUBLIC_UMBRELLA_PUBLIC_API_URL="http://localhost:8080/api/"
@@ -373,7 +373,7 @@ Os papéis (`UserRole`) são:
 | Papel          | Descrição                                      |
 | :------------- | :--------------------------------------------- |
 | `ROLE_USER`    | Aluno (padrão no registro).                    |
-| `ROLE_TEACHER` | Professor — acessa a área de gestão de cursos. |
+| `ROLE_TEACHER` | Professor: acessa a área de gestão de cursos. |
 | `ROLE_ADMIN`   | Administrador.                                 |
 
 O registro (`POST /api/auth/register`) aceita o campo `role`; quando omitido, o usuário é criado como `ROLE_USER`. A criação/gestão de **categorias de curso** é responsabilidade de administradores.
@@ -390,11 +390,11 @@ O backend usa **Spring Data JPA** para persistência. Estendendo `JpaRepository`
 | **`saveAll`**           | `Iterable<T>` | `List<T>`     | Inserção/atualização em lote.                       |
 | **`findById`**          | `ID id`       | `Optional<T>` | Busca um registro pela chave primária.              |
 | **`existsById`**        | `ID id`       | `boolean`     | Verifica se um registro existe.                     |
-| **`findAll`**           | —             | `List<T>`     | Lista todos os registros.                           |
+| **`findAll`**           |  | `List<T>`     | Lista todos os registros.                           |
 | **`findAll(Pageable)`** | `Pageable`    | `Page<T>`     | Busca paginada.                                     |
-| **`count`**             | —             | `long`        | Total de registros.                                 |
+| **`count`**             |  | `long`        | Total de registros.                                 |
 | **`deleteById`**        | `ID id`       | `void`        | Remove um registro pelo identificador.              |
-| **`flush`**             | —             | `void`        | Sincroniza mudanças imediatamente com o banco.      |
+| **`flush`**             |  | `void`        | Sincroniza mudanças imediatamente com o banco.      |
 
 > **Nota de arquitetura:** todos os repositórios são interfaces. O Spring Data JPA gera a implementação em tempo de execução, mantendo o backend limpo e focado na lógica de negócio.
 
@@ -402,55 +402,11 @@ O backend usa **Spring Data JPA** para persistência. Estendendo `JpaRepository`
 
 ## Equipe
 
-<table>
-<tr>
-
-<td align="center">
-<img src="https://res.cloudinary.com/dnet6nodm/image/upload/v1764204984/Imagem_do_WhatsApp_de_2025-11-26_%C3%A0_s_21.32.00_7af69407_cfzuh6.jpg" width="140"/><br>
-
-### Davi Henrique Teixeira Ribeiro
-
-**Chief Executive Officer (CEO)**
-**Chief Product Officer (CPO)**
-**Chief Technology Officer (CTO)**
-**Head of Documentation**
-
-</td>
-
-<td align="center">
-<img src="https://res.cloudinary.com/dnet6nodm/image/upload/v1764214860/Users_photos/po35oymuxiwmrj7xz9fo.png" width="140"/><br>
-
-### Artur Henrique Lima Regadas
-
-**Backend Engineer**
-**Software Development Analyst**
-
-</td>
-
-<td align="center">
-<img src="https://res.cloudinary.com/dnet6nodm/image/upload/v1764205172/Imagem_do_WhatsApp_de_2025-11-26_%C3%A0_s_21.59.20_5e4bafc0_d2r7sp.jpg" width="140"/><br>
-
-### Gabriel Nascimento Correia
-
-**Chief Operations Officer (COO)**
-**DevOps Engineer**
-**Database Administrator**
-**Information Security Analyst**
-
-</td>
-
-<td align="center">
-<img src="https://via.placeholder.com/150" width="140"/><br>
-
-### Mayza Khiara de Oliveira Santos
-
-**Chief Design Officer (CDO)**
-**Frontend Engineer**
-**UI/UX Designer**
-
-</td>
-
-</tr>
-</table>
+| Integrante | Funções |
+| :--- | :--- |
+| **Davi Henrique Teixeira Ribeiro** | Chief Executive Officer (CEO) · Chief Product Officer (CPO) · Chief Technology Officer (CTO) · Head of Documentation |
+| **Artur Henrique Lima Regadas** | Backend Engineer · Software Development Analyst |
+| **Gabriel Nascimento Correia** | Chief Operations Officer (COO) · DevOps Engineer · Database Administrator · Information Security Analyst |
+| **Mayza Khiara de Oliveira Santos** | Chief Design Officer (CDO) · Frontend Engineer · UI/UX Designer |
 
 A Umbrella combina visão executiva, tecnologia, design, operações e inovação para criar um novo padrão de educação acessível.

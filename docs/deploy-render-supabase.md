@@ -1,4 +1,4 @@
-# Deploy: Supabase (banco) + Render (backend Java)
+﻿# Deploy: Supabase (banco) + Render (backend Java)
 
 Guia para hospedar o backend Spring Boot no **Render**, com o Postgres no
 **Supabase**. O worker **transformer** (Whisper+Gemini) continua rodando local,
@@ -16,7 +16,7 @@ Cloudinary já é nuvem e não muda.
 
 ---
 
-## Parte 1 — Supabase (banco de dados)
+## Parte 1: Supabase (banco de dados)
 
 1. Em [supabase.com](https://supabase.com), abra (ou crie) o projeto.
 2. Guarde a **senha do banco** (a que você definiu ao criar o projeto). Se
@@ -49,7 +49,7 @@ A partir dela, monte os 3 valores que o Render vai usar (formato JDBC):
 
 ---
 
-## Parte 2 — Render (backend)
+## Parte 2: Render (backend)
 
 O repositório já contém um **`render.yaml`** (Blueprint) na raiz, que descreve
 o serviço. Passos:
@@ -84,16 +84,16 @@ o serviço. Passos:
    `TRANSFORMER_TIMEOUT=1800`) já vêm preenchidas pelo Blueprint.
 5. O Render builda a imagem a partir do `dockerfile` e sobe o serviço.
    A URL pública fica algo como `https://umbrella-api.onrender.com`.
-6. Teste: abra `https://umbrella-api.onrender.com/api/public` no navegador —
+6. Teste: abra `https://umbrella-api.onrender.com/api/public` no navegador,
    deve responder a mensagem de rota pública.
 
 > **Plano free do Render**: o serviço "dorme" após ~15 min sem tráfego; a
-> primeira requisição depois disso leva ~30–60s para acordar. O backend está
+> primeira requisição depois disso leva ~30 a 60s para acordar. O backend está
 > configurado (Hikari) para tolerar esse cold start sem cair.
 
 ---
 
-## Parte 3 — Transformer local via ngrok (porta 8000)
+## Parte 3: Transformer local via ngrok (porta 8000)
 
 O transformer continua no seu PC (container Docker). Para o Render alcançá-lo,
 exponha a porta 8000 com um túnel ngrok **separado** do que você já usa para
@@ -114,7 +114,7 @@ Render (Settings → Environment) e o serviço reinicia sozinho.
 
 ---
 
-## Parte 4 — Apontar o app para o backend hospedado
+## Parte 4: Apontar o app para o backend hospedado
 
 No `frontend/umbrellaApp`:
 
@@ -123,7 +123,7 @@ No `frontend/umbrellaApp`:
    EXPO_PUBLIC_UMBRELLA_PUBLIC_API_URL="https://umbrella-api.onrender.com/api/"
    ```
 2. `eas.json` (perfil `preview`, bloco `env`): troque a URL do ngrok pela do
-   Render — ela precisa estar aqui porque o EAS não lê o `.env` local na nuvem.
+   Render, ela precisa estar aqui porque o EAS não lê o `.env` local na nuvem.
 3. Rebuild do APK:
    ```
    npx eas build --platform android --profile preview

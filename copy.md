@@ -9,11 +9,11 @@ Umbrella-Accessible-Educational-Platform/   (raiz)
 ├── backend/            API Spring Boot (Java 21) + worker de legendas (transformer) + Postgres
 │   └── umbrella_api/
 │       ├── src/                         código Spring
-│       ├── transformer/                 worker Python (Whisper + Gemini) — serviço Docker
+│       ├── transformer/                 worker Python (Whisper + Gemini), serviço Docker
 │       ├── src/main/resources/static/vlibras/   bundle do avatar VLibras (servido pelo backend)
 │       └── docker-compose.yml           sobe api + postgres + transformer
 ├── frontend/           Apps cliente
-│   ├── umbrellaApp/     App Expo/React Native (aluno e professor) — inclui o player de Libras
+│   ├── umbrellaApp/     App Expo/React Native (aluno e professor), inclui o player de Libras
 │   └── umbrellaWeb/     Web
 ├── docs/               Documentação e diagramas
 ├── scripts/            Scripts auxiliares
@@ -27,7 +27,7 @@ Umbrella-Accessible-Educational-Platform/   (raiz)
 
 > O que roda em produção é o **backend/** + **frontend/umbrellaApp**. A pasta
 > **libras-player/** é o protótipo original (de onde o player foi portado) e é
-> mantida apenas como referência — não é necessária para rodar o Umbrella.
+> mantida apenas como referência, não é necessária para rodar o Umbrella.
 
 ## Como rodar
 
@@ -144,7 +144,7 @@ Within the Umbrella backend, we leverage **Spring Data JPA** to handle data pers
 
 ## Vision
 
-Umbrella is more than a platform — it's a commitment to equal access to education through technology.
+Umbrella is more than a platform, it's a commitment to equal access to education through technology.
 
 ---
 

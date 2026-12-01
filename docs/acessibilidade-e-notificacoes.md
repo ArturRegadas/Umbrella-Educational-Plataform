@@ -1,4 +1,4 @@
-# Umbrella — Acessibilidade em Libras, Player e Notificações
+﻿# Umbrella: Acessibilidade em Libras, Player e Notificações
 
 Este documento explica, com detalhe técnico, três partes do projeto:
 
@@ -59,7 +59,7 @@ No `StorageServiceProvider.upload`:
   retorna o `publicId`, `bytes`, e a URL pública.
 - Para vídeo (`resourceType == "video"`), cria a entidade `Video`
   (`Video.create(...)`), salva com `videoRepository.save(...)` e guarda a URL
-  pública do Cloudinary em `video.getUrl()` — é essa URL que o worker vai
+  pública do Cloudinary em `video.getUrl()`, é essa URL que o worker vai
   baixar.
 - **O ponto importante**: a geração das legendas é registrada para rodar
   **após o commit** da transação de upload. Se há transação ativa
@@ -83,7 +83,7 @@ Configuração em `modules/storage/config/TransformerProperties.java`, mapeada n
 |---|---|---|
 | `baseUrl` | `TRANSFORMER_BASE_URL` | `http://transformer:8000` |
 | `timeoutSeconds` | `TRANSFORMER_TIMEOUT` | `1800` (30 min) |
-| `geminiKey` | `TRANSFORMER_GEMINI_KEY` | — |
+| `geminiKey` | `TRANSFORMER_GEMINI_KEY` |  |
 
 > A chave Gemini do worker é **dedicada** (`TRANSFORMER_GEMINI_KEY`), separada
 > da chave do tutor IA do backend. Se não configurada, o serviço cai para a
@@ -102,15 +102,15 @@ Configuração em `modules/storage/config/TransformerProperties.java`, mapeada n
    grande na resposta.
 5. Lê `result.get("normal")` e `result.get("libras")`. Se algum for nulo →
    `FAILED`. Senão, `ready(normal, ...)` e `ready(libras, ...)`.
-6. Qualquer exceção (worker fora do ar, timeout) marca ambas `FAILED` —
+6. Qualquer exceção (worker fora do ar, timeout) marca ambas `FAILED`,
    isolado, sem afetar o upload.
 
-### 1.3. Worker Python (transformer) — Whisper + Gemini
+### 1.3. Worker Python (transformer): Whisper + Gemini
 
 Diretório: `backend/umbrella_api/transformer/` (serviço Docker `transformer`,
 FastAPI na porta 8000).
 
-**Camada HTTP — `transformer/server.py`:**
+**Camada HTTP, `transformer/server.py`:**
 
 - `GET /health` → `{"status":"ok"}`.
 - `POST /generate` recebe `{ videoUrl, geminiKey? }`. Resolve a chave (corpo ou
@@ -119,7 +119,7 @@ FastAPI na porta 8000).
   `{ "normal": <srt>, "libras": <srt> }`. Erros viram 400 (download/validação)
   ou 500 (geração).
 
-**Núcleo — `transformer/subtitle_core.py`:**
+**Núcleo, `transformer/subtitle_core.py`:**
 
 - `transcrever(video_path)`: carrega o modelo **Whisper `small`** (cacheado em
   memória), roda `model.transcribe(video_path, language="pt")`, escreve o
@@ -128,7 +128,7 @@ FastAPI na porta 8000).
 - `gerar_legendas(legenda_original, gemini_key)` faz **duas chamadas** ao
   `gemini-2.5-flash`:
   - **Legenda NORMAL** (`prompt_normal`): o Gemini atua como revisor de
-    legendagem — corrige ortografia, concordância e ruídos iniciais, **mas
+    legendagem, corrige ortografia, concordância e ruídos iniciais, **mas
     mantém rigorosamente a numeração dos blocos e os timecodes**, devolvendo
     apenas o SRT corrigido.
   - **Legenda LIBRAS** (`prompt_libras`, a partir do NORMAL já corrigido):
@@ -140,7 +140,7 @@ FastAPI na porta 8000).
     sentido; permissão de **agrupar blocos** consecutivos recalculando os
     tempos, mantendo a timeline contínua e terminando perto do tempo original;
     encurtar nomes próprios; SRT válido sem sobreposição; e devolver só o SRT.
-    Essa chamada usa `max_output_tokens: 32768` e `temperature: 0.3` — o teto
+    Essa chamada usa `max_output_tokens: 32768` e `temperature: 0.3`, o teto
     alto de tokens existe justamente para **não truncar o fim** e garantir a
     cobertura total do vídeo.
 
@@ -156,7 +156,7 @@ Entidade `modules/storage/model/Subtitle.java` (tabela `subtitles`):
 |---|---|
 | `kind` | `NORMAL` ou `LIBRAS` (`SubtitleKind`, STRING) |
 | `status` | `PROCESSING` → `READY` / `FAILED` (`SubtitleStatus`) |
-| `content` | o SRT inline (`text`) — **fonte de verdade** consumida pelo app |
+| `content` | o SRT inline (`text`): **fonte de verdade** consumida pelo app |
 | `url` / `fileDbId` | opcionais (publicação do .srt na nuvem) |
 | `error` | mensagem quando `FAILED` |
 | `video` | `@ManyToOne Video` (`@JsonIgnore`) |
@@ -202,16 +202,16 @@ carregado dentro de uma `react-native-webview`.
 `LibrasLessonPlayer.tsx` recebe `videoUrl`, `normalSrt`, `librasSrt`,
 `playerBundleUri` e `avatarSpeed`. Monta **três camadas sobrepostas**:
 
-1. **Vídeo (`expo-video`)** — `useVideoPlayer(videoUrl)` com
+1. **Vídeo (`expo-video`)**, `useVideoPlayer(videoUrl)` com
    `timeUpdateEventInterval = 0.05` (50 ms). É o **relógio-mestre** e a **única
    fonte de áudio**. O fullscreen nativo e o PiP são **desligados**
    (`fullscreenOptions={{ enable: false }}`), porque o fullscreen nativo moveria
    o vídeo para uma camada onde o avatar sobreposto desapareceria.
-2. **Avatar VLibras na WebView** — montado apenas quando há cues de Libras e
+2. **Avatar VLibras na WebView**, montado apenas quando há cues de Libras e
    `playerBundleUri`. A WebView carrega `source={{ uri: playerBundleUri }}`
    (o `index.html` do bundle), com fundo transparente para sobrepor o vídeo.
    Enquanto não recebe o evento `load`, exibe um `ActivityIndicator`.
-3. **Caption (legenda normal)** — quando `captionsOn`, renderiza o texto do cue
+3. **Caption (legenda normal)**, quando `captionsOn`, renderiza o texto do cue
    ativo da legenda normal num box sobre o vídeo.
 
 A cada `timeUpdate`, o tempo (em ms) é gravado e passado para
@@ -312,7 +312,7 @@ nunca chega, libera a fila para não travar os próximos cues).
 `player.translate()` interrompe a animação em curso, disparar um cue novo
 cortaria o sinal anterior. A solução serializa a fala com duas variáveis:
 `signing` (um sinal em curso) e `pendingCue` (apenas o **último** cue
-pendente — coalescência, nunca acumula backlog). Um cue que chega enquanto o
+pendente, coalescência, nunca acumula backlog). Um cue que chega enquanto o
 avatar sinaliza substitui o pendente; ao terminar (`animation:end`, `gloss:end`
 ou timeout), o último pendente é disparado. O `setSpeed` é adiado e reaplicado
 no `load` se o engine ainda não estava pronto.
@@ -330,7 +330,7 @@ remoto via Expo** (notificação do sistema no celular, mesmo com o app fechado)
 Há ainda um canal WebSocket best-effort para tempo real quando o app está
 aberto.
 
-### 3.1. Backend — `modules/notification/`
+### 3.1. Backend: `modules/notification/`
 
 **Entidades** (`model/`):
 
@@ -346,12 +346,12 @@ aberto.
 (`findByUserIdOrderByCreatedAtDesc`, `countByUserIdAndReadFalse`,
 `markAllReadForUser`) e `DeviceTokenRepository` (`findByUserId`, `findByToken`).
 
-**`NotificationService`** — núcleo. O método central
+**`NotificationService`**, núcleo. O método central
 `notifyUser(userId, type, title, body, courseId, referenceId)` (`@Transactional`):
 
 1. Monta e **persiste** a `Notification` (`read=false`, `createdAt=now`).
 2. Publica em tempo real via WebSocket
-   (`convertAndSendToUser(userId, "/queue/notifications", dto)`) — best-effort.
+   (`convertAndSendToUser(userId, "/queue/notifications", dto)`), best-effort.
 3. Dispara o **push** via `expoPushService.sendToUser(...)` com `data`
    contendo `type`, `courseId` e `referenceId`.
 
@@ -366,7 +366,7 @@ Gestão: `listForUser`, `unreadCount`, `markRead` (autoriza por dono),
 (`baseUrl("https://exp.host")`). O método `@Async sendToUser(...)` busca os
 `DeviceToken` do usuário e, para cada um, faz
 `POST /--/api/v2/push/send` com `{ to, title, body, sound:"default", data }`.
-Erros (token expirado, rede) são apenas logados — push é best-effort e nunca
+Erros (token expirado, rede) são apenas logados, push é best-effort e nunca
 derruba a operação de origem. Por ser `@Async`, roda fora da transação que gerou
 a notificação.
 
@@ -383,20 +383,20 @@ tudo autenticado):
 
 **Onde os eventos disparam** (ganchos):
 
-- **Mensagens** — `MessageService.sendMessage`: em mensagem PERSONAL chama
+- **Mensagens**, `MessageService.sendMessage`: em mensagem PERSONAL chama
   `notifyMessage(recipientId, ...)`; em mensagem de COURSE chama
   `notifyCourseStudents(courseId, senderId, MESSAGE, ...)` (exclui o remetente).
-- **Materiais/vídeos** — `StorageServiceProvider.upload`: o método
+- **Materiais/vídeos**, `StorageServiceProvider.upload`: o método
   `notifyMaterialUploaded(meta, isVideo, fileName)` resolve o curso pelo módulo
   e chama `notifyNewMaterial(...)`, após salvar um `RawFile` (material) ou um
   `Video` (vídeo). Uploads de imagem não notificam. Tudo em try/catch
   best-effort (nunca derruba o upload).
-- **Atividades** — `ActivityProvider.createActivity`: após salvar, resolve o
+- **Atividades**, `ActivityProvider.createActivity`: após salvar, resolve o
   curso e chama `notifyNewActivity(...)`.
 
-### 3.2. Frontend — `frontend/umbrellaApp/`
+### 3.2. Frontend: `frontend/umbrellaApp/`
 
-**`hooks/notifications/usePushRegistration.ts`** — registra o dispositivo para
+**`hooks/notifications/usePushRegistration.ts`**, registra o dispositivo para
 push:
 
 - No nível do módulo, configura `Notifications.setNotificationHandler` para
@@ -408,14 +408,14 @@ push:
   para.
 - Obtém o `projectId` do EAS
   (`Constants.expoConfig.extra.eas.projectId`) e chama
-  `Notifications.getExpoPushTokenAsync({ projectId })` — o `projectId` é
+  `Notifications.getExpoPushTokenAsync({ projectId })`, o `projectId` é
   obrigatório em builds standalone/dev.
 - Registra o token em `POST logged/notifications/device-token` (com guard de
   idempotência). Todo o bloco é tolerante a falhas (no Expo Go o painel segue
   funcionando).
 - É chamado em `app/(tabs)/_layout.tsx`, ou seja, ao entrar na área logada.
 
-**`hooks/api/notifications/useNotifications.ts`** — alimenta o painel:
+**`hooks/api/notifications/useNotifications.ts`**, alimenta o painel:
 
 - `load()` faz `GET logged/notifications`; `unreadCount` é derivado localmente.
 - `markRead`/`markAllRead` fazem atualização **otimista** (marca local primeiro)
@@ -423,11 +423,11 @@ push:
 - `useFocusEffect(load)` recarrega sempre que a tela de painel ganha foco
   (polling por foco).
 
-**`components/painel/notification-card.tsx`** — card acessível que mapeia o
+**`components/painel/notification-card.tsx`**, card acessível que mapeia o
 tipo para um ícone (`MESSAGE`→balão, `MATERIAL`→doc, `VIDEO`→play,
 `ACTIVITY`→lápis), mostra título, corpo e "tempo atrás", e destaca as não lidas.
 
-**Painel em `app/(tabs)/index.tsx`** — seção "Notificações" com badge de não
+**Painel em `app/(tabs)/index.tsx`**, seção "Notificações" com badge de não
 lidas, botão "Marcar lidas" e a lista (até 8 itens). Tocar um card marca como
 lido e navega: `MESSAGE` → `/messages`; demais tipos com `courseId` →
 `/courses/{courseId}`.
@@ -453,12 +453,12 @@ Para materiais/vídeos e atividades o fluxo é igual, mas entra por
 
 ## Observações e limitações
 
-- **Push só em dispositivo físico** com dev build ou APK standalone — o Expo Go
+- **Push só em dispositivo físico** com dev build ou APK standalone, o Expo Go
   (SDK 53+) não entrega push remoto.
 - **Avatar VLibras** depende de WebView com WebGL; em ambientes sem suporte, o
   player cai para "vídeo + caption" automaticamente.
 - **Geração de legenda** depende do worker `transformer` (Whisper é pesado:
   precisa de RAM/CPU). Se o worker está fora do ar, as legendas ficam `FAILED`
   e o professor usa o upload manual como fallback.
-- A legenda Libras é **tradução automática experimental** — o próprio player
+- A legenda Libras é **tradução automática experimental**, o próprio player
   exibe um aviso de que não substitui um intérprete humano.

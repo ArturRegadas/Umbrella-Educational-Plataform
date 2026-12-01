@@ -50,7 +50,10 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/auth/**",
                                 "/api/public/**",
+                                "/error",
                                 "/h2-console/**",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
                                 "/ws/**"
                         ).permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
@@ -78,9 +81,14 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of(
+        configuration.setAllowedOriginPatterns(List.of(
                 "http://127.0.0.1:5500",
-                "http://localhost:5500"
+                "http://localhost:5500",
+                "http://127.0.0.1:8081",
+                "http://localhost:8081",
+                "http://192.168.*:8081",
+                "http://192.168.*:19006",
+                "http://localhost:19006"
         ));
 
         configuration.setAllowedMethods(List.of(

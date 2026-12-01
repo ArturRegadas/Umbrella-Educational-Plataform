@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, View, ActivityIndicator, Alert, Linking } from 'react-native';
+import { StyleSheet, View, ActivityIndicator, Alert } from 'react-native';
 
 import { CourseHero } from '@/components/courses/course-hero';
 import { ModuleAccordion } from '@/components/courses/module-accordion';
@@ -8,18 +8,20 @@ import { ScreenContainer } from '@/components/layout/screen-container';
 import { Card } from '@/components/ui/card';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { PrimaryButton } from '@/components/ui/primary-button';
+import { SecondaryButton } from '@/components/ui/secondary-button';
 import { UmbrellaText } from '@/components/ui/umbrella-text';
 import { Colors, Radius, Spacing } from '@/constants/theme';
-import { useCourses } from '@/hooks/api/courses/useCourse';
-import type { CourseLesson } from '@/types/courses';
+import { usePreferences } from '@/hooks/preferences/preferencesContext';
+import { useCourseDetails, useCourses } from '@/hooks/api/courses/useCourse';
 import type { ActivityDto } from '@/types/activities';
-import type { ModuleMaterial } from '@/types/materials';
+import { openMaterial } from '@/utils/open-material';
 
 export default function CourseDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { useCourseDetails, isEnrolled, createEnrollment, deleteEnrollment } = useCourses();
+  const { isEnrolled, createEnrollment, deleteEnrollment } = useCourses();
   const { courseDetails, modules, detailLoading, detailError } = useCourseDetails(id);
   const [enrolling, setEnrolling] = useState(false);
+  const { translate } = usePreferences();
 
   const enrolled = id ? isEnrolled(id) : false;
 
@@ -27,31 +29,18 @@ export default function CourseDetailsScreen() {
     if (!id) return;
     setEnrolling(true);
     try {
-      if (enrolled) {
-        const response = await deleteEnrollment(id);
-        if ('code' in response && response.code >= 400) {
-          Alert.alert('Erro', response.message || 'Erro ao cancelar matrícula.');
-        } else {
-          Alert.alert('Sucesso', 'Matrícula cancelada com sucesso!');
-        }
+      const response = enrolled ? await deleteEnrollment(id) : await createEnrollment(id);
+      if ('code' in response && response.code >= 400) {
+        Alert.alert('Erro', response.message || (enrolled ? 'Erro ao cancelar matrícula.' : 'Erro ao realizar matrícula.'));
       } else {
-        const response = await createEnrollment(id);
-        if ('code' in response && response.code >= 400) {
-          Alert.alert('Erro', response.message || 'Erro ao realizar matrícula.');
-        } else {
-          Alert.alert('Sucesso', 'Matrícula realizada com sucesso!');
-        }
+        Alert.alert('Sucesso', enrolled ? 'Matrícula cancelada com sucesso!' : 'Matrícula realizada com sucesso!');
       }
-    } catch (err) {
+    } catch {
       Alert.alert('Erro', 'Ocorreu um erro ao processar a matrícula.');
     } finally {
       setEnrolling(false);
     }
   };
-
-  function handleLessonPress(lesson: CourseLesson) {
-    router.push(`/courses/class/${lesson.id}`);
-  }
 
   function handleActivityPress(activity: ActivityDto) {
     router.push({
@@ -62,26 +51,6 @@ export default function CourseDetailsScreen() {
         activityId: activity.id,
       },
     });
-  }
-
-  async function handleMaterialPress(material: ModuleMaterial) {
-    if (material.url) {
-      try {
-        const canOpen = await Linking.canOpenURL(material.url);
-        if (canOpen) {
-          await Linking.openURL(material.url);
-        } else {
-          Alert.alert('Material', `Arquivo: ${material.title}\nURL: ${material.url}`);
-        }
-      } catch {
-        Alert.alert('Erro', 'Não foi possível abrir o link do material.');
-      }
-    } else {
-      Alert.alert(
-        material.title,
-        material.description || 'Material disponível para acompanhamento do módulo.'
-      );
-    }
   }
 
   if (detailLoading) {
@@ -105,7 +74,11 @@ export default function CourseDetailsScreen() {
 
   return (
     <ScreenContainer disableTopInset>
-      <CourseHero title={courseDetails.name} badgeLabel={courseDetails.subjectName ?? 'Geral'} />
+      <CourseHero
+        title={courseDetails.name}
+        badgeLabel={courseDetails.subject?.name ?? 'Geral'}
+        imageUrl={courseDetails.imageUrl ?? undefined}
+      />
 
       <Card>
         <View style={styles.instructorRow}>
@@ -117,26 +90,32 @@ export default function CourseDetailsScreen() {
               Instrutor
             </UmbrellaText>
             <UmbrellaText variant="bodyMedium" color={Colors.light.primary}>
-              {courseDetails.instructorName ?? courseDetails.creator?.name ?? 'Instrutor Umbrella'}
+              {courseDetails.userDto?.name ?? 'Instrutor Umbrella'}
             </UmbrellaText>
           </View>
         </View>
 
         <View style={styles.infoList}>
-          <InfoRow label="Duração" value={`${courseDetails.duration ?? '0'}h`} />
-          <InfoRow label="Nível" value={`Nível ${courseDetails.difficultyLevel ?? 'Iniciante'}`} />
-          <InfoRow label="Certificação" value="Disponível ao concluir" emphasis />
+          <InfoRow label="Nível" value={`Nível ${courseDetails.difficulty_level ?? 'Iniciante'}`} />
         </View>
 
         <PrimaryButton
           label={enrolling ? 'Processando...' : enrolled ? 'Desfazer Matrícula' : 'Inscrever-se no Curso'}
           onPress={handleEnrollmentToggle}
           disabled={enrolling}
-          style={[styles.ctaButton, enrolled && styles.unenrollButton]}
+          style={[styles.ctaButton, enrolled && { backgroundColor: translate(Colors.light.error) }]}
         />
         <UmbrellaText variant="caption" color={Colors.light.textSecondary} style={styles.ctaCaption}>
           {enrolled ? 'Você está matriculado neste curso' : 'Acesso imediato e vitalício ao conteúdo'}
         </UmbrellaText>
+        {enrolled ? (
+          <SecondaryButton
+            label="Conversa do curso"
+            onPress={() =>
+              router.push({ pathname: '/courses/chat', params: { kind: 'course', id, title: courseDetails.name } })
+            }
+          />
+        ) : null}
       </Card>
 
       <Card tone="muted">
@@ -163,9 +142,8 @@ export default function CourseDetailsScreen() {
             courseId={id}
             defaultExpanded={index === 0}
             isEnrolled={enrolled}
-            onLessonPress={handleLessonPress}
             onActivityPress={handleActivityPress}
-            onMaterialPress={handleMaterialPress}
+            onMaterialPress={openMaterial}
           />
         ))}
       </View>
@@ -173,21 +151,13 @@ export default function CourseDetailsScreen() {
   );
 }
 
-function InfoRow({
-  label,
-  value,
-  emphasis,
-}: {
-  label: string;
-  value: string;
-  emphasis?: boolean;
-}) {
+function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.infoRow}>
       <UmbrellaText variant="body" color={Colors.light.textSecondary}>
         {label}
       </UmbrellaText>
-      <UmbrellaText variant="bodyMedium" color={emphasis ? Colors.light.primary : Colors.light.text}>
+      <UmbrellaText variant="bodyMedium" color={Colors.light.text}>
         {value}
       </UmbrellaText>
     </View>
@@ -227,9 +197,6 @@ const styles = StyleSheet.create({
   },
   ctaButton: {
     marginBottom: Spacing.sm,
-  },
-  unenrollButton: {
-    backgroundColor: Colors.light.error,
   },
   ctaCaption: {
     textAlign: 'center',

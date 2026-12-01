@@ -1,4 +1,4 @@
-# � Umbrella — Plataforma Educacional Acessível
+﻿# Umbrella — Plataforma Educacional Acessível
 
 > **Educação para todos, sem barreiras.**
 
@@ -8,26 +8,25 @@ Com abordagem _mobile-first_, a Umbrella reúne recursos de acessibilidade, ensi
 
 ---
 
-## 📑 Sumário
+## Sumário
 
-- [Visão geral](#-visão-geral)
-- [Funcionalidades](#-funcionalidades)
-- [Stack de tecnologias](#-stack-de-tecnologias)
-- [Estrutura do projeto](#-estrutura-do-projeto)
-- [Arquitetura do backend](#-arquitetura-do-backend)
-- [Arquitetura do frontend](#-arquitetura-do-frontend-umbrellaapp)
-- [Pipeline do VLibras](#-pipeline-do-vlibras-tradução-em-libras)
-- [Como rodar](#️-como-rodar)
-- [Configuração de ambiente](#-configuração-de-ambiente)
-- [Apresentação / demo por túnel](#-apresentação--demo-por-túnel)
-- [Perfis e papéis de usuário](#-perfis-e-papéis-de-usuário)
-- [Camada de acesso a dados (Spring Data JPA)](#️-camada-de-acesso-a-dados-spring-data-jpa)
-- [Equipe](#-equipe)
-- [Status](#-status)
+- [Visão geral](#visão-geral)
+- [Funcionalidades](#funcionalidades)
+- [Stack de tecnologias](#stack-de-tecnologias)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Arquitetura do backend](#arquitetura-do-backend)
+- [Arquitetura do frontend](#arquitetura-do-frontend-umbrellaapp)
+- [Pipeline do VLibras](#pipeline-do-vlibras-tradução-em-libras)
+- [Como rodar](#como-rodar)
+- [Configuração de ambiente](#configuração-de-ambiente)
+- [Apresentação / demo por túnel](#apresentação--demo-por-túnel)
+- [Perfis e papéis de usuário](#perfis-e-papéis-de-usuário)
+- [Camada de acesso a dados (Spring Data JPA)](#camada-de-acesso-a-dados-spring-data-jpa)
+- [Equipe](#equipe)
 
 ---
 
-## 🔭 Visão geral
+## Visão geral
 
 Muitos sistemas educacionais ainda deixam de lado estudantes com diferentes necessidades físicas, sensoriais ou cognitivas. A Umbrella nasceu para mudar isso: tornar o aprendizado mais adaptável, mais humano e mais acessível para todos.
 
@@ -38,9 +37,9 @@ A plataforma tem dois lados:
 
 ---
 
-## 🚀 Funcionalidades
+## Funcionalidades
 
-### 🎓 Ensino
+### Ensino
 
 - Catálogo de cursos com busca, categorias e matrícula
 - Cursos com **capa/imagem** (upload via Cloudinary)
@@ -49,7 +48,7 @@ A plataforma tem dois lados:
 - **Aulas gravadas** — o professor envia videoaulas (inclusive em Libras) vinculadas a um módulo
 - Agenda de estudos com lembretes e eventos
 
-### 👩‍🏫 Área do professor
+### Área do professor
 
 - Criação e edição de cursos, módulos, materiais e atividades
 - Construtor de questões (alternativas de múltipla escolha ou questão discursiva)
@@ -57,7 +56,7 @@ A plataforma tem dois lados:
 - **Correção questão por questão**: vê a resposta de cada aluno, marca certo/errado, atribui nota por questão e o total é somado automaticamente
 - Criação de categorias de curso
 
-### ♿ Acessibilidade em primeiro lugar
+### Acessibilidade em primeiro lugar
 
 - Modo de alto contraste e ajustes de aparência
 - Fontes e tamanhos de interface personalizáveis
@@ -65,23 +64,23 @@ A plataforma tem dois lados:
 - Filtros para **daltonismo** (color-blind)
 - Integração com **VLibras** (tradução para Libras) nas aulas gravadas
 
-### 🤖 Tutor de IA
+### Tutor de IA
 
 - Conversa com tutor baseado em **Google Gemini**
 - Histórico de conversas por aluno
 - Suporte de estudo personalizado
 
-### 💬 Comunicação
+### Comunicação
 
 - Mensagens em tempo real via **WebSocket (STOMP)**
-- Conversas por curso e conversas pessoais (aluno ↔ professor / instrutores)
+- Conversas por curso e conversas pessoais (aluno  professor / instrutores)
 - Histórico de conversas persistido (consultável ao reabrir a conversa)
 - Indicador de status de conexão e reconexão automática
 - **Notificações** in-app e **push** no celular (via Expo push token)
 
 ---
 
-## 🧱 Stack de tecnologias
+## Stack de tecnologias
 
 ### Backend
 
@@ -110,7 +109,7 @@ A plataforma tem dois lados:
 
 ---
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 ```
 Umbrella-Accessible-Educational-Platform/   (raiz)
@@ -142,7 +141,7 @@ Umbrella-Accessible-Educational-Platform/   (raiz)
 
 ---
 
-## 🏗 Arquitetura do backend
+## Arquitetura do backend
 
 O backend é organizado por **módulos de domínio** em `com.umbrella_api.modules`. Abaixo estão **todos** os módulos existentes:
 
@@ -178,7 +177,7 @@ O backend é organizado por **módulos de domínio** em `com.umbrella_api.module
 
 ---
 
-## 📱 Arquitetura do frontend (`umbrellaApp`)
+## Arquitetura do frontend (`umbrellaApp`)
 
 App **Expo / React Native** em **TypeScript**, com roteamento por arquivos (**Expo Router**) e alvos Android, iOS e Web. A organização por pastas:
 
@@ -225,7 +224,7 @@ App **Expo / React Native** em **TypeScript**, com roteamento por arquivos (**Ex
 
 ---
 
-## 🧏 Pipeline do VLibras (tradução em Libras)
+## Pipeline do VLibras (tradução em Libras)
 
 Nas **aulas gravadas**, a plataforma gera legendas a partir do vídeo e usa o avatar do VLibras para sinalizar em Libras enquanto o vídeo toca. O fluxo ponta a ponta:
 
@@ -276,7 +275,7 @@ Serviço **Python / FastAPI**, interno à rede do Docker, acionado pelo backend 
 
 ---
 
-## ▶️ Como rodar
+## Como rodar
 
 ### Opção A — Docker (API + Postgres)
 
@@ -312,7 +311,7 @@ Configure `frontend/umbrellaApp/.env` apontando a API (veja abaixo).
 
 ---
 
-## 🔧 Configuração de ambiente
+## Configuração de ambiente
 
 ### Backend — `backend/umbrella_api/.env`
 
@@ -326,7 +325,7 @@ Configure `frontend/umbrellaApp/.env` apontando a API (veja abaixo).
 
 O perfil ativo é definido em `src/main/resources/application.yaml` (`spring.profiles.active`), com perfis `h2`, `postgres` e `prod` disponíveis.
 
-> ⚠️ **Segurança:** não versione credenciais reais. Mantenha chaves em variáveis de ambiente e troque qualquer chave que tenha sido exposta.
+> **Segurança:** não versione credenciais reais. Mantenha chaves em variáveis de ambiente e troque qualquer chave que tenha sido exposta.
 
 ### Frontend — `frontend/umbrellaApp/.env`
 
@@ -339,7 +338,7 @@ Aponte `EXPO_PUBLIC_UMBRELLA_PUBLIC_API_URL` para o backend: um IP na mesma rede
 
 ---
 
-## 🎬 Apresentação / demo por túnel
+## Apresentação / demo por túnel
 
 Para expor a aplicação rodando localmente a alguém remoto (ex.: gravar um vídeo) **sem hospedar**, há scripts prontos que sobem tudo e criam túneis públicos via **Cloudflare Tunnel** (`cloudflared`).
 
@@ -367,7 +366,7 @@ O `start-demo.bat`:
 
 ---
 
-## � Perfis e papéis de usuário
+## Perfis e papéis de usuário
 
 Os papéis (`UserRole`) são:
 
@@ -381,7 +380,7 @@ O registro (`POST /api/auth/register`) aceita o campo `role`; quando omitido, o 
 
 ---
 
-## 🛠️ Camada de acesso a dados (Spring Data JPA)
+## Camada de acesso a dados (Spring Data JPA)
 
 O backend usa **Spring Data JPA** para persistência. Estendendo `JpaRepository`, os serviços ganham um conjunto padronizado de métodos sem código repetitivo.
 
@@ -401,7 +400,7 @@ O backend usa **Spring Data JPA** para persistência. Estendendo `JpaRepository`
 
 ---
 
-## 👥 Equipe
+## Equipe
 
 <table>
 <tr>

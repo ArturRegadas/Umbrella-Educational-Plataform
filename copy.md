@@ -1,6 +1,6 @@
-# 🌍 Umbrella
+﻿# Umbrella
 
-## 📁 Estrutura do projeto
+## Estrutura do projeto
 
 Este é o repositório raiz do Umbrella. Tudo está organizado por responsabilidade:
 
@@ -29,7 +29,7 @@ Umbrella-Accessible-Educational-Platform/   (raiz)
 > **libras-player/** é o protótipo original (de onde o player foi portado) e é
 > mantida apenas como referência — não é necessária para rodar o Umbrella.
 
-## ▶️ Como rodar
+## Como rodar
 
 ### Backend + Postgres + worker de legendas (Docker)
 ```
@@ -64,7 +64,7 @@ Designed with a mobile-first approach, Umbrella combines powerful accessibility 
 
 ---
 
-## ✨ Why Umbrella?
+## Why Umbrella?
 
 Many educational systems still overlook students with different physical, sensory, or cognitive needs. Umbrella was created to change that.
 
@@ -72,52 +72,52 @@ Our mission is to make learning more adaptable, more human, and more accessible 
 
 ---
 
-## 🚀 Features
+## Features
 
-### 🎓 Smart Learning Environment
+### Smart Learning Environment
 - Online live classes
 - Recorded lessons for replay anytime
 - Course dashboard
 - Study calendar and reminders
 
-### ♿ Accessibility First
+### Accessibility First
 - High contrast mode
 - Focus mode
 - Customizable fonts and interface sizes
 - Speech-to-text support
 - Sign language integration *(planned)*
 
-### 🤖 AI Assistance
+### AI Assistance
 - Personalized study plans
 - Learning support based on user needs
 - Smart recommendations
 
-### 💬 Communication Tools
+### Communication Tools
 - Public and private class channels
-- Teacher ↔ Student direct communication
+- Teacher  Student direct communication
 - Live chat during classes
 
-### 🛠 Productivity Tools
+### Productivity Tools
 - Digital whiteboard
 - Screen sharing
 - File sharing
 
 ---
 
-## 🧱 Tech Stack
+## Tech Stack
 
-- 📱 React Native
-- 🐍 Python Flask
-- ☕ Java Spring
-- ⚡ WebSockets
-- 🔗 gRPC
-- 🐳 Docker
-- 🗄 Databases
-- 🤖 AI APIs
+- React Native
+- Python Flask
+- Java Spring
+- WebSockets
+- gRPC
+- Docker
+- Databases
+- AI APIs
 
 ---
 
-## 🛠️ Data Access Layer (Spring Data JPA)
+## Data Access Layer (Spring Data JPA)
 
 Within the Umbrella backend, we leverage **Spring Data JPA** to handle data persistence efficiently. By extending the `JpaRepository` interface, our services gain access to a standardized set of methods for managing entities without boilerplate code.
 
@@ -142,13 +142,13 @@ Within the Umbrella backend, we leverage **Spring Data JPA** to handle data pers
 
 ---
 
-## 🎯 Vision
+## Vision
 
 Umbrella is more than a platform — it's a commitment to equal access to education through technology.
 
 ---
 
-## 👥 Leadership & Core Team
+## Leadership & Core Team
 
 <table>
 <tr>
@@ -203,6 +203,6 @@ Umbrella combines executive vision, technology, design, operations, and innovati
 ---
 
 
-## 📌 Status
+## Status
 
-🚧 In development
+In development

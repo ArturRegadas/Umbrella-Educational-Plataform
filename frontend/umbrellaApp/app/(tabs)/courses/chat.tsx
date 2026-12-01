@@ -5,8 +5,8 @@ import { KeyboardAvoidingView, StyleSheet, View, type ScrollView } from 'react-n
 import { ScreenContainer } from '@/components/layout/screen-container';
 import { ConnectionBadge } from '@/components/messages/connection-badge';
 import { MessageBubble } from '@/components/messages/message-bubble';
+import { Avatar } from '@/components/ui/avatar';
 import { SecondaryButton } from '@/components/ui/secondary-button';
-import { StatusBadge } from '@/components/ui/status-badge';
 import { UmbrellaText } from '@/components/ui/umbrella-text';
 import { ChatInput } from '@/components/tutor/chat-input';
 import { Colors, Spacing } from '@/constants/theme';
@@ -23,7 +23,7 @@ type ChatParams = {
 
 export default function ChatScreen() {
   const { kind = 'personal', id = '', title = '' } = useLocalSearchParams<ChatParams>();
-  const { status, userId, personal, course, peerNames, joinCourse, sendPersonal, sendCourse, retry } = useChat();
+  const { status, userId, personal, course, peerNames, peerAvatars, joinCourse, sendPersonal, sendCourse, loadPersonalHistory, loadCourseHistory, retry } = useChat();
   const [draft, setDraft] = useState('');
   const scrollRef = useRef<ScrollView>(null);
   const isCourse = kind === 'course';
@@ -36,6 +36,13 @@ export default function ChatScreen() {
     if (!isCourse || !id) return;
     return joinCourse(id);
   }, [isCourse, id, joinCourse]);
+
+  // Carrega o histórico persistido ao abrir a conversa.
+  useEffect(() => {
+    if (!id) return;
+    if (isCourse) loadCourseHistory(id);
+    else loadPersonalHistory(id);
+  }, [isCourse, id, loadCourseHistory, loadPersonalHistory]);
 
   useEffect(() => {
     scrollRef.current?.scrollToEnd({ animated: true });
@@ -71,24 +78,37 @@ export default function ChatScreen() {
           </View>
         }>
         <View style={styles.header}>
-          <StatusBadge label={isCourse ? 'CONVERSA DO CURSO' : 'CONVERSA PESSOAL'} tone={isCourse ? 'teal' : 'primary'} />
+          <Avatar
+            uri={!isCourse ? peerAvatars[id] : null}
+            name={title || peerNames[id]}
+            size={44}
+            shape={isCourse ? 'rounded' : 'circle'}
+            fallbackIcon={isCourse ? 'person.2.fill' : 'person.fill'}
+          />
+          <View style={styles.headerInfo}>
+            <UmbrellaText variant="headline" numberOfLines={1}>
+              {title || peerNames[id] || (isCourse ? 'Conversa do curso' : 'Conversa')}
+            </UmbrellaText>
+            <UmbrellaText variant="caption" color={Colors.light.textSecondary}>
+              {isCourse ? 'Conversa do curso' : 'Conversa pessoal'}
+            </UmbrellaText>
+          </View>
           <ConnectionBadge status={status} />
         </View>
 
         {canRetry ? <SecondaryButton label="Tentar reconectar" onPress={retry} /> : null}
 
-        <UmbrellaText variant="caption" color={Colors.light.textSecondary}>
-          Aparecem as mensagens desta sessão: o servidor ainda não oferece consulta ao histórico.
-        </UmbrellaText>
-
         {messages.length === 0 ? (
           <UmbrellaText variant="body" color={Colors.light.textSecondary}>
-            Nenhuma mensagem nesta sessão ainda. Escreva a primeira mensagem.
+            Nenhuma mensagem ainda. Escreva a primeira mensagem.
           </UmbrellaText>
         ) : (
           messages.map((message) => {
-            const mine = message.senderId === userId;
-            const senderLabel = isCourse && message.senderId != null
+            // Compara como string: senderId é number|null e userId é string.
+            // Mensagens locais (otimistas) podem ter senderId null, mas foram
+            // escritas por mim, então também contam como "minhas".
+            const mine = message.local === true || String(message.senderId) === String(userId);
+            const senderLabel = isCourse && !mine && message.senderId != null
               ? (peerNames[String(message.senderId)] ?? `Aluno #${message.senderId}`)
               : undefined;
             return <MessageBubble key={String(message.id)} message={message} mine={mine} senderLabel={senderLabel} />;
@@ -110,8 +130,11 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
-    flexWrap: 'wrap',
+    gap: Spacing.md,
+  },
+  headerInfo: {
+    flex: 1,
+    gap: 2,
   },
   footer: {
     paddingHorizontal: Spacing.lg,

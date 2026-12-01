@@ -151,6 +151,9 @@ export type ProfessorMaterial = {
   url: string;
   fileName?: string;
   fileSizeLabel?: string;
+  /** Tipo do recurso ('video'/'image'/'raw') e id do Video (para o player). */
+  resourceType?: string;
+  videoId?: string;
 };
 
 export type ProfessorRecordedLesson = ProfessorMaterial & {

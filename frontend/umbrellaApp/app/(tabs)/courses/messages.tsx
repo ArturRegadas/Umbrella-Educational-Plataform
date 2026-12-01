@@ -11,6 +11,7 @@ import { SecondaryButton } from '@/components/ui/secondary-button';
 import { UmbrellaText } from '@/components/ui/umbrella-text';
 import { Colors, Spacing } from '@/constants/theme';
 import { useCourses } from '@/hooks/api/courses/useCourse';
+import { useChatUsers } from '@/hooks/api/messages/useChatUsers';
 import { useInstructors } from '@/hooks/api/messages/useInstructors';
 import { useChat } from '@/hooks/messages/chatContext';
 import type { ChatKind } from '@/types/messages';
@@ -22,8 +23,9 @@ function openChat(kind: ChatKind, id: string, title: string) {
 
 export default function MessagesScreen() {
   const { enrolledCourses, refetchEnrolledCourses } = useCourses();
-  const { status, personal, peerNames, retry } = useChat();
+  const { status, personal, peerNames, peerAvatars, retry } = useChat();
   const instructors = useInstructors(enrolledCourses.map((course) => course.id));
+  const allUsers = useChatUsers();
 
   useFocusEffect(
     useCallback(() => {
@@ -32,7 +34,11 @@ export default function MessagesScreen() {
   );
 
   const personalRows = useMemo(() => {
-    const peerIds = new Set([...Object.keys(personal), ...instructors.map((instructor) => instructor.id)]);
+    const peerIds = new Set([
+      ...Object.keys(personal),
+      ...instructors.map((instructor) => instructor.id),
+      ...allUsers.map((user) => user.id),
+    ]);
 
     return Array.from(peerIds)
       .map((peerId) => {
@@ -47,8 +53,11 @@ export default function MessagesScreen() {
           hasMessages: messages.length > 0,
         };
       })
-      .sort((a, b) => Number(b.hasMessages) - Number(a.hasMessages));
-  }, [personal, instructors, peerNames]);
+      .sort(
+        (a, b) =>
+          Number(b.hasMessages) - Number(a.hasMessages) || a.title.localeCompare(b.title, 'pt-BR'),
+      );
+  }, [personal, instructors, allUsers, peerNames]);
 
   const canRetry = status === 'failed' || status === 'disconnected';
 
@@ -65,8 +74,8 @@ export default function MessagesScreen() {
 
       <Card tone="muted" style={styles.notice}>
         <UmbrellaText variant="caption" color={Colors.light.textSecondary}>
-          Aparecem as mensagens trocadas nesta sessão: o servidor ainda não oferece consulta ao histórico. Conversas
-          com colegas começam quando eles escrevem para você, pois o servidor ainda não lista usuários.
+          Converse com qualquer pessoa da plataforma ou com a turma de um curso. O histórico das conversas é
+          carregado automaticamente.
         </UmbrellaText>
       </Card>
 
@@ -84,6 +93,7 @@ export default function MessagesScreen() {
               title={row.title}
               subtitle={row.subtitle}
               time={row.time}
+              avatarUrl={peerAvatars[row.peerId]}
               onPress={() => openChat('personal', row.peerId, row.title)}
             />
           ))

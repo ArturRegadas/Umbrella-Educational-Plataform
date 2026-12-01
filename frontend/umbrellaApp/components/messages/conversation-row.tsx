@@ -1,10 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { Avatar } from '@/components/ui/avatar';
 import { Card } from '@/components/ui/card';
-import { IconSymbol } from '@/components/ui/icon-symbol';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { UmbrellaText } from '@/components/ui/umbrella-text';
-import { Colors, Radius, Spacing } from '@/constants/theme';
+import { Colors, Spacing } from '@/constants/theme';
 import type { ChatKind } from '@/types/messages';
 
 export type ConversationRowProps = {
@@ -12,20 +12,21 @@ export type ConversationRowProps = {
   title: string;
   subtitle: string;
   time?: string;
+  avatarUrl?: string | null;
   onPress: () => void;
 };
 
-export function ConversationRow({ kind, title, subtitle, time, onPress }: ConversationRowProps) {
+export function ConversationRow({ kind, title, subtitle, time, avatarUrl, onPress }: ConversationRowProps) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={`${title}. ${subtitle}`} onPress={onPress}>
       <Card style={styles.card}>
-        <View style={styles.icon}>
-          <IconSymbol
-            name={kind === 'course' ? 'person.2.fill' : 'person.fill'}
-            size={18}
-            color={Colors.light.primary}
-          />
-        </View>
+        <Avatar
+          uri={avatarUrl}
+          name={title}
+          size={44}
+          shape={kind === 'course' ? 'rounded' : 'circle'}
+          fallbackIcon={kind === 'course' ? 'person.2.fill' : 'person.fill'}
+        />
         <View style={styles.text}>
           <View style={styles.titleRow}>
             <UmbrellaText variant="bodyMedium" numberOfLines={1} style={styles.title}>
@@ -52,14 +53,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.md,
-  },
-  icon: {
-    width: 40,
-    height: 40,
-    borderRadius: Radius.md,
-    backgroundColor: Colors.light.secondaryFixed,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   text: {
     flex: 1,

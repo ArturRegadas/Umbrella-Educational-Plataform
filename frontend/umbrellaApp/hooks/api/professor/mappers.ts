@@ -179,6 +179,8 @@ export function mapMaterial(courseId: string, module: ProfessorModule, dto: Modu
     kindLabel: materialFileRules[kind].kindLabel,
     url: dto.url ?? '',
     fileSizeLabel: dto.size > 0 ? formatFileSize(dto.size) : undefined,
+    resourceType: dto.resourceType,
+    videoId: dto.videoId != null ? String(dto.videoId) : undefined,
   };
 }
 

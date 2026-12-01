@@ -2,7 +2,9 @@ import type { MaterialKind } from '@/types/professor';
 
 export const MATERIAL_FILE_MAX_BYTES = 10 * 1024 * 1024;
 
-export const MATERIAL_VIDEO_FILE_MAX_BYTES = 10 * 1024 * 1024;
+// Videos are much larger than other materials; allow real MP4 lesson videos.
+// Kept in step with the backend multipart limit (application.yaml: 512MB).
+export const MATERIAL_VIDEO_FILE_MAX_BYTES = 512 * 1024 * 1024;
 
 export const MATERIAL_FILE_MAX_COUNT = 10;
 

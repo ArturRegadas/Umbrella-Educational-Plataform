@@ -42,21 +42,25 @@ export function CourseCard({ course, isEnrolled }: CourseCardProps) {
           </CourseCardImage>
 
           <View style={styles.content}>
-            <UmbrellaText variant="label" color={Colors.light.primary}>
-              {course.eyebrow}
-            </UmbrellaText>
             <UmbrellaText variant="headline" style={styles.title}>
               {course.title}
             </UmbrellaText>
-            <UmbrellaText
-              variant="body"
-              color={Colors.light.textSecondary}
-              numberOfLines={2}
-              style={styles.description}>
-              {course.description}
-            </UmbrellaText>
+            {course.description ? (
+              <UmbrellaText
+                variant="body"
+                color={Colors.light.textSecondary}
+                numberOfLines={2}
+                style={styles.description}>
+                {course.description}
+              </UmbrellaText>
+            ) : null}
 
-            <CourseCardFooter footer={course.footer} />
+            <View style={styles.footerRowPrice}>
+              <UmbrellaText variant="label" color={Colors.light.primary}>
+                Ver curso
+              </UmbrellaText>
+              <IconSymbol name="arrow.right" size={16} color={Colors.light.primary} />
+            </View>
           </View>
         </Card>
       </Pressable>
@@ -85,38 +89,6 @@ function CourseCardImage({
   }
 
   return <View style={[styles.image, { backgroundColor: imageTone }]}>{children}</View>;
-}
-
-function CourseCardFooter({ footer }: { footer: Course['footer'] }) {
-  if (footer.type === 'rating') {
-    return (
-      <View style={styles.footerRow}>
-        <View style={styles.footerItem}>
-          <IconSymbol name="clock.fill" size={14} color={Colors.light.textSecondary} />
-          <UmbrellaText variant="label" color={Colors.light.textSecondary}>
-            {footer.durationLabel}
-          </UmbrellaText>
-        </View>
-        <View style={styles.footerItem}>
-          <IconSymbol name="star.fill" size={14} color={Colors.light.textSecondary} />
-          <UmbrellaText variant="label" color={Colors.light.textSecondary}>
-            {footer.rating.toFixed(1)}
-          </UmbrellaText>
-        </View>
-      </View>
-    );
-  }
-
-  return (
-    <View style={styles.footerRowPrice}>
-      <UmbrellaText
-        variant="bodyMedium"
-        color={footer.free ? Colors.light.primary : Colors.light.text}>
-        {footer.priceLabel}
-      </UmbrellaText>
-      <IconSymbol name="arrow.right" size={16} color={Colors.light.primary} />
-    </View>
-  );
 }
 
 const styles = StyleSheet.create({

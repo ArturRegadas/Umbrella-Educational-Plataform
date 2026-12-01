@@ -62,6 +62,8 @@ const MAPPING = {
   'sparkles': 'auto-awesome',
   'speaker.wave.2.fill': 'volume-up',
   'arrow.up.left.and.arrow.down.right': 'fullscreen',
+  'arrow.down.right.and.arrow.up.left': 'fullscreen-exit',
+  'captions.bubble': 'closed-caption',
   'square.and.arrow.down': 'file-download',
   'doc.richtext.fill': 'slideshow',
   'person.2.wave.2.fill': 'record-voice-over',

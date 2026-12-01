@@ -11,6 +11,7 @@ import { buildTabItems } from '@/utils/tab-items';
 const TAB_HREF: Record<string, Href> = {
   index: '/(tabs)' as Href,
   courses: '/(tabs)/courses' as Href,
+  messages: '/(tabs)/messages' as Href,
   tutor: '/(tabs)/tutor' as Href,
   agenda: '/(tabs)/agenda' as Href,
   settings: '/(tabs)/settings' as Href,

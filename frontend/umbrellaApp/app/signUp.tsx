@@ -25,7 +25,6 @@ export default function SignUpScreen() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [hasNeurodivergence, setHasNeurodivergence] = useState(false);
   const [neurodivergence, setNeurodivergence] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -136,11 +135,9 @@ export default function SignUpScreen() {
           label="Senha"
           icon="lock.fill"
           placeholder="Mínimo 6 caracteres"
-          secureTextEntry={!showPassword}
+          secureTextEntry
           autoCapitalize="none"
           autoCorrect={false}
-          labelActionText={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-          onLabelActionPress={() => setShowPassword((current) => !current)}
           value={password}
           onChangeText={(text) => {
             setPassword(text);

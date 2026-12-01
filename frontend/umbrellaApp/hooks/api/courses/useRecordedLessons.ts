@@ -31,7 +31,7 @@ export function useRecordedLessons() {
 
           const byModule = await Promise.all(
             modules.map(async (module): Promise<RecordedLesson[]> => {
-              const files = asArray<ModuleMaterial>(await get(`public/storage/module/${module.id}`).catch(() => []));
+              const files = asArray<ModuleMaterial>(await get(`logged/storage/module/${module.id}`).catch(() => []));
               return files
                 .filter((file) => file.resourceType === 'video')
                 .map((file) => ({
@@ -43,6 +43,7 @@ export function useRecordedLessons() {
                   moduleTitle: module.title ?? module.name ?? '',
                   sizeLabel: formatFileSize(file.size),
                   url: file.url,
+                  videoId: file.videoId != null ? String(file.videoId) : undefined,
                 }));
             }),
           );

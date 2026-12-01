@@ -8,6 +8,8 @@ export type ActiveModule = {
   statusLabel: string;
   progress: number;
   icon: 'atom' | 'scalemass.fill' | 'book.fill';
+  /** Foto do curso (quando houver). */
+  imageUrl?: string | null;
 };
 
 export type AgendaEventState = 'past' | 'now' | 'upcoming';

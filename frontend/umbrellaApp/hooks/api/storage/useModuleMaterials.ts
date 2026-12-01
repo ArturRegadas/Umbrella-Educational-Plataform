@@ -19,9 +19,10 @@ export function useModuleMaterials(moduleId?: string | number | null) {
       setError(null);
       let data: ModuleMaterial[];
       try {
-        data = await get<ModuleMaterial[]>(`public/storage/module/${moduleId}`);
+        data = await get<ModuleMaterial[]>(`logged/storage/module/${moduleId}`);
       } catch {
-        data = await get<ModuleMaterial[]>(`storage/module/${moduleId}`);
+        // Legacy fallbacks (older route shapes) kept for safety.
+        data = await get<ModuleMaterial[]>(`public/storage/module/${moduleId}`);
       }
       setMaterials(Array.isArray(data) ? data : []);
     } catch (err: any) {

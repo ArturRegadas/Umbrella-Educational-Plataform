@@ -7,6 +7,7 @@ import { professorRoutes } from '@/constants/routes';
 export const TAB_ICON: Record<string, IconSymbolName> = {
   index: 'square.grid.2x2.fill',
   courses: 'graduationcap.fill',
+  messages: 'bubble.left.and.bubble.right',
   tutor: 'brain.head.profile',
   agenda: 'calendar',
   settings: 'gearshape.fill',
@@ -32,7 +33,9 @@ export function buildTabItems(
   });
 }
 
-export type ProfessorBarTab = 'home' | 'tutor' | 'settings';
+export const CHAT_ICON: IconSymbolName = 'bubble.left.and.bubble.right';
+
+export type ProfessorBarTab = 'home' | 'messages' | 'tutor' | 'settings';
 
 export function getProfessorBarItems(
   active: ProfessorBarTab,
@@ -46,6 +49,15 @@ export function getProfessorBarItems(
       focused: active === 'home',
       onPress: () => {
         if (active !== 'home') navigate(professorRoutes.home);
+      },
+    },
+    {
+      key: 'messages',
+      label: 'Mensagens',
+      icon: CHAT_ICON,
+      focused: active === 'messages',
+      onPress: () => {
+        if (active !== 'messages') navigate(professorRoutes.messages);
       },
     },
     {

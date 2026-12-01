@@ -12,4 +12,6 @@ export type RecordedLesson = {
   moduleTitle: string;
   sizeLabel: string;
   url: string;
+  /** Id da entidade Video, para buscar legendas (normal/Libras). */
+  videoId?: string;
 };

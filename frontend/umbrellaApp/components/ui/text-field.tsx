@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 
 import { IconSymbol, type IconSymbolName } from '@/components/ui/icon-symbol';
@@ -20,9 +21,15 @@ export function TextField({
   onLabelActionPress,
   error,
   style,
+  secureTextEntry,
   ...rest
 }: TextFieldProps) {
   const { translate, fontScale, preferences } = usePreferences();
+  // Quando é um campo de senha, controlamos a visibilidade localmente e
+  // mostramos um botão de "olho" para revelar/ocultar o que está digitado.
+  const isPassword = secureTextEntry === true;
+  const [revealed, setRevealed] = useState(false);
+  const effectiveSecure = isPassword && !revealed;
 
   return (
     <View style={styles.wrapper}>
@@ -53,9 +60,23 @@ export function TextField({
             style,
           ]}
           placeholderTextColor={translate(Colors.light.textSecondary)}
+          secureTextEntry={effectiveSecure}
           {...rest}
         />
-        {icon ? (
+        {isPassword ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={revealed ? 'Ocultar senha' : 'Mostrar senha'}
+            onPress={() => setRevealed((v) => !v)}
+            hitSlop={10}
+            style={styles.iconButton}>
+            <IconSymbol
+              name={revealed ? 'eye.slash.fill' : 'eye.fill'}
+              size={20}
+              color={error ? Colors.light.error : Colors.light.textSecondary}
+            />
+          </Pressable>
+        ) : icon ? (
           <IconSymbol
             name={icon}
             size={20}
@@ -104,6 +125,11 @@ const styles = StyleSheet.create({
   icon: {
     position: 'absolute',
     right: Spacing.lg,
+  },
+  iconButton: {
+    position: 'absolute',
+    right: Spacing.md,
+    padding: Spacing.xs,
   },
   inputError: {
     borderWidth: 1,

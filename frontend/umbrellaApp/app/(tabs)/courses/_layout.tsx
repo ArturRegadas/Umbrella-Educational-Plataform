@@ -57,6 +57,14 @@ export default function CoursesStackLayout() {
         }}
       />
       <Stack.Screen
+        name="material"
+        options={{
+          headerShown: true,
+          headerTitle: 'Material',
+          headerBackTitle: 'Curso',
+        }}
+      />
+      <Stack.Screen
         name="activity/[activityId]"
         options={{
           headerShown: true,

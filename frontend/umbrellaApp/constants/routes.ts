@@ -9,6 +9,7 @@ export const professorRoutes = {
   newCourse: '/professor/new-course' as Href,
   tutor: '/professor/tutor' as Href,
   recorded: '/professor/recorded' as Href,
+  messages: '/professor/messages' as Href,
   newRecorded: '/professor/new-recorded' as Href,
   newRecordedForCourse: (courseId: string): Href => ({
     pathname: '/professor/new-recorded',

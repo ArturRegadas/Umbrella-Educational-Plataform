@@ -21,9 +21,12 @@ import org.springframework.web.multipart.MultipartFile;
 public class StorageController {
 
     private final StorageService storageService;
+    private final com.umbrella_api.modules.storage.infra.SubtitleGenerationService subtitleService;
 
-    StorageController(StorageService storageService) {
+    StorageController(StorageService storageService,
+            com.umbrella_api.modules.storage.infra.SubtitleGenerationService subtitleService) {
         this.storageService = storageService;
+        this.subtitleService = subtitleService;
     }
 
     @PostMapping("/upload")
@@ -61,6 +64,53 @@ public class StorageController {
     public ResponseEntity<VideoResponseDto> getVideoById(@PathVariable long id) {
         return ResponseEntity.ok(storageService.getVideoById(id));
 
+    }
+
+    /**
+     * Lists the materials (files) attached to a module. The app's course and
+     * recorded-lessons screens consume this to show a module's videos/files;
+     * previously the service method existed but was never exposed over REST,
+     * so the app's GET for module materials always 404'd and fell back to an
+     * empty list (videos never appeared after upload).
+     */
+    @GetMapping("/module/{moduleId}")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<java.util.List<com.umbrella_api.modules.storage.dto.FileMetaDataResponseDto>> getFilesByModule(
+            @PathVariable Long moduleId) {
+        return ResponseEntity.ok(storageService.getFilesByModuleId(moduleId));
+    }
+
+    // ── Legendas (normal + Libras) de um vídeo ───────────────────────────────
+
+    /** Vídeo + suas duas legendas e estados (consumido pelo player do app). */
+    @GetMapping("/video/{id}/subtitles")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<com.umbrella_api.modules.storage.dto.VideoWithSubtitlesDto> getSubtitles(
+            @PathVariable Long id) {
+        return ResponseEntity.ok(subtitleService.getVideoWithSubtitles(id));
+    }
+
+    /** Redispara a geração automática das legendas do vídeo. */
+    @PostMapping("/video/{id}/subtitles/regenerate")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<GenericResponse> regenerateSubtitles(@PathVariable Long id) {
+        subtitleService.generateForVideo(id);
+        return ResponseEntity.ok(new GenericResponse("ok", "Geração de legendas disparada", 200));
+    }
+
+    /**
+     * Fallback manual: envia os dois SRTs (normal e libras) já prontos,
+     * para quando o worker de geração estiver indisponível.
+     */
+    @PostMapping("/video/{id}/subtitles")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<GenericResponse> uploadSubtitles(
+            @PathVariable Long id,
+            @RequestParam("normal") String normalSrt,
+            @RequestParam("libras") String librasSrt) {
+        subtitleService.saveManual(id, com.umbrella_api.modules.storage.model.SubtitleKind.NORMAL, normalSrt);
+        subtitleService.saveManual(id, com.umbrella_api.modules.storage.model.SubtitleKind.LIBRAS, librasSrt);
+        return ResponseEntity.ok(new GenericResponse("ok", "Legendas salvas", 200));
     }
 
     @GetMapping("/raw/{id}")

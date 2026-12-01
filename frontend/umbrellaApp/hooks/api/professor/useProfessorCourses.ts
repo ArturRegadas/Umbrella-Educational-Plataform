@@ -229,7 +229,7 @@ export function useProfessorCourses() {
       const materialsCount = (
         await Promise.all(
           bundles.map(async ({ module }) =>
-            asArray<ModuleMaterial>(await get(`public/storage/module/${module.id}`).catch(() => [])).length,
+            asArray<ModuleMaterial>(await get(`logged/storage/module/${module.id}`).catch(() => [])).length,
           ),
         )
       ).reduce((sum, count) => sum + count, 0);
@@ -289,7 +289,7 @@ export function useProfessorCourses() {
         transformRequest: (data: any) => data,
       };
 
-      const response = await umbrellaApi.post('storage/upload', formData, config);
+      const response = await umbrellaApi.post('logged/storage/upload', formData, config);
       const url: string | undefined = response.data?.url;
       if (!url) throw new Error('Upload da imagem não retornou URL.');
       return { url, publicId: response.data?.publicId ?? undefined };
@@ -691,7 +691,7 @@ export function useProfessorCourses() {
       const groups = await Promise.all(
         moduleDtos.map(async (dto, index) => {
           const module = mapModule(courseId, dto, index, 0);
-          const files = asArray<ModuleMaterial>(await get(`public/storage/module/${dto.id}`).catch(() => []));
+          const files = asArray<ModuleMaterial>(await get(`logged/storage/module/${dto.id}`).catch(() => []));
           return files.map((file) => mapMaterial(courseId, module, file));
         }),
       );
@@ -738,7 +738,7 @@ export function useProfessorCourses() {
     if (resourceType === 'image') formData.append('alternativeText', input.title);
 
     try {
-      await umbrellaApi.post('storage/upload', formData, {
+      await umbrellaApi.post('logged/storage/upload', formData, {
         headers: { ...headers, 'Content-Type': 'multipart/form-data' },
         transformRequest: (data) => data,
         onUploadProgress: (event) => {

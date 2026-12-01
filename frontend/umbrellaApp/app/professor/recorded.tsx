@@ -54,7 +54,17 @@ export default function ProfessorRecordedScreen() {
               <MaterialRow
                 key={lesson.id}
                 material={lesson}
-                onOpenPress={() => openMaterial({ title: lesson.title, url: lesson.url, description: lesson.description })}
+                onOpenPress={() =>
+                  openMaterial({
+                    title: lesson.title,
+                    url: lesson.url,
+                    description: lesson.description,
+                    resourceType: lesson.resourceType ?? 'video',
+                    videoId: lesson.videoId,
+                    moduleTitle: lesson.moduleTitle,
+                    sizeLabel: lesson.fileSizeLabel,
+                  })
+                }
               />
             ))}
           </View>

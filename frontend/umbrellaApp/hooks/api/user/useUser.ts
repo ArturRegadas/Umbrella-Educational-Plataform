@@ -92,10 +92,10 @@ export function useUser() {
 
       let uploadRes;
       try {
-        uploadRes = await umbrellaApi.post('storage/upload', formData, config);
+        uploadRes = await umbrellaApi.post('logged/storage/upload', formData, config);
       } catch (firstError: any) {
-        console.log('[useUser] Retrying at public/storage/upload...', firstError.response?.data || firstError.message);
-        uploadRes = await umbrellaApi.post('public/storage/upload', formData, config);
+        console.log('[useUser] Retrying at storage/upload...', firstError.response?.data || firstError.message);
+        uploadRes = await umbrellaApi.post('storage/upload', formData, config);
       }
 
       const uploadedUrl: string | undefined = uploadRes.data?.url;

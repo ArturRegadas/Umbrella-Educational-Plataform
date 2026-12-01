@@ -4,6 +4,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { isTeacher, loginHref, studentHomeHref } from '@/constants/routes';
 import { Colors, FontFamily } from '@/constants/theme';
 import { useAuthContext } from '@/hooks/api/auth/authContext';
+import { ChatProvider } from '@/hooks/messages/chatContext';
 
 export default function ProfessorStackLayout() {
   const { isAuthenticated, isLoading, userRoles } = useAuthContext();
@@ -25,6 +26,7 @@ export default function ProfessorStackLayout() {
   }
 
   return (
+    <ChatProvider>
     <Stack
       screenOptions={{
         headerTintColor: Colors.light.primary,
@@ -39,6 +41,14 @@ export default function ProfessorStackLayout() {
       <Stack.Screen
         name="index"
         options={{ headerShown: true, headerTitle: 'Área do Professor', headerBackVisible: false }}
+      />
+      <Stack.Screen
+        name="messages"
+        options={{ headerShown: true, headerTitle: 'Mensagens', headerBackVisible: false }}
+      />
+      <Stack.Screen
+        name="chat"
+        options={{ headerShown: true, headerTitle: 'Conversa', headerBackTitle: 'Mensagens' }}
       />
       <Stack.Screen name="tutor" options={{ headerShown: false }} />
       <Stack.Screen
@@ -103,5 +113,6 @@ export default function ProfessorStackLayout() {
         options={{ headerShown: true, headerTitle: 'Editar Curso', headerBackTitle: 'Curso' }}
       />
     </Stack>
+    </ChatProvider>
   );
 }

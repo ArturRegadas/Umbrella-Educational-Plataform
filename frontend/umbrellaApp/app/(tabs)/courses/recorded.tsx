@@ -105,6 +105,7 @@ export default function RecordedClassesScreen() {
                     category: lesson.category,
                     moduleTitle: lesson.moduleTitle,
                     sizeLabel: lesson.sizeLabel,
+                    ...(lesson.videoId ? { videoId: lesson.videoId } : {}),
                   },
                 })
               }

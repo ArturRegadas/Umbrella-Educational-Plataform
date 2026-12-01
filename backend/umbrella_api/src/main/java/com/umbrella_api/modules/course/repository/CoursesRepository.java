@@ -18,7 +18,9 @@ public interface CoursesRepository extends JpaRepository<Courses, Long> {
 
     @Query("SELECT c FROM Courses c WHERE " +
            "(:subjectId IS NULL OR c.subject.id = :subjectId) AND " +
-           "(:search IS NULL OR LOWER(c.name) LIKE LOWER(CONCAT('%', :search, '%')) OR LOWER(c.description) LIKE LOWER(CONCAT('%', :search, '%')))")
+           "(:search IS NULL OR " +
+           "LOWER(c.name) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%')) OR " +
+           "LOWER(c.description) LIKE LOWER(CONCAT('%', CAST(:search AS string), '%')))")
     List<Courses> searchCourses(@Param("search") String search, @Param("subjectId") Long subjectId);
 
     /**

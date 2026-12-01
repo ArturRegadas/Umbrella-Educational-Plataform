@@ -1,11 +1,20 @@
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import * as Haptics from 'expo-haptics';
+import { router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { BottomBar } from '@/components/layout/bottom-bar';
 import { UmbrellaText } from '@/components/ui/umbrella-text';
 import { Colors, Spacing } from '@/constants/theme';
 import { buildTabItems } from '@/utils/tab-items';
+
+const TAB_HREF: Record<string, Href> = {
+  index: '/(tabs)' as Href,
+  courses: '/(tabs)/courses' as Href,
+  tutor: '/(tabs)/tutor' as Href,
+  agenda: '/(tabs)/agenda' as Href,
+  settings: '/(tabs)/settings' as Href,
+};
 
 export function CustomTabBar(props: BottomTabBarProps) {
   const { state, descriptors, navigation } = props ?? {};
@@ -51,8 +60,15 @@ export function CustomTabBar(props: BottomTabBarProps) {
       canPreventDefault: true,
     });
 
-    if (!event?.defaultPrevented) {
-      navigation?.navigate(route.name, { screen: 'index' });
+    if (event?.defaultPrevented) {
+      return;
+    }
+
+    const href = TAB_HREF[route.name];
+    if (href) {
+      router.navigate(href);
+    } else {
+      navigation?.navigate(route.name);
     }
   });
 
